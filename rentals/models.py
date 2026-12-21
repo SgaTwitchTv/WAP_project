@@ -1,3 +1,60 @@
+from django.conf import settings
+from django.core.validators import MinValueValidator
 from django.db import models
+from decimal import Decimal
 
-# Create your models here.
+# Here we design our database models' classes and declare their fields
+
+class Marina(models.Model):
+    name = models.CharField(max_length=100)
+    city = models.CharField(max_length=100)
+    country = models.CharField(max_length=100)
+    address = models.CharField(max_length=200)
+
+    def __str__(self):
+        return f"{self.name} ({self.city})"
+
+class Yacht(models.Model):
+    name = models.CharField(max_length=100)
+    manufacturer = models.CharField(max_length=100)
+    model = models.CharField(max_length=100)
+
+    production_year = models.PositiveIntegerField(validators=[MinValueValidator(1800)])
+    capacity = models.PositiveBigIntegerField(validators=[MinValueValidator(1)])
+
+    daily_price = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(Decimal("0.01"))])
+
+    description = models.TextField()
+
+    is_active = models.BooleanField(default=True)
+
+    # A foreign key handled here by ForeignKey definition, and creates one-to-many relationship
+    marina = models.ForeignKey(Marina, on_delete=models.PROTECT, related_name="yachts")
+
+    def __str__(self):
+        return f"{self.name} - {self.manufacturer} {self.model}"
+
+class Booking(models.Model):
+
+    class Status(models.TextChoices):
+        PENDING = "pending", "Pending"
+        CONFIRMED = "confirmed", "Confirmed"
+        CANCELLED = "cancelled", "Cancelled"
+        COMPLETED = "completed", "Completed"
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="bookings")
+    yacht = models.ForeignKey(Yacht, on_delete=models.PROTECT, related_name="bookings")
+
+    start_date = models.DataField()
+    end_date = models.DataField()
+
+    passengers = models.PositiveIntegerField(max_digits=12, decimal_places=2, validators=[MinValueValidator(Decimal("0.01"))])
+
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING)
+
+    special_requests = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.yacht.name} | {self.user} | {self.start_date}"
+
