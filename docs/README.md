@@ -1,12 +1,12 @@
 # Yacht rental development notes
 
-**Current stage — 2 of 18.** The four `Marina` fields are defined in [rentals/models.py](../rentals/models.py). Next, give each marina a readable name with `__str__`.
+**Stages 1–3 complete.** Next up is Stage 4, the shared page layout and navigation.
 
 | Stage | Status | Notes |
 | --- | --- | --- |
 | 1. Django project and local environment | Complete | [How the project starts](01-setup.md) |
-| 2. Models and migrations | Design in progress | [Database diagram and field definitions](02-database.md) |
-| 3. Administration panel | Planned | Register the models and check that staff can edit records. |
+| 2. Models and migrations | Complete | [Database diagram and field definitions](02-database.md) |
+| 3. Administration panel | Complete | [Admin configuration and test checklist](03-admin.md) |
 
 ## Progress log
 
@@ -14,9 +14,20 @@
 | --- | --- | --- |
 | `37815f9` | Prepared the Python environment and recorded dependencies. | Compared `pip freeze` with `requirements.txt` and ran `pip check`. |
 | `53508ff` | Created the Django project, registered the apps and loaded configuration from the environment. | Django's system check passed. The test client received HTTP 200 on the welcome page. |
+| `d76eb3c` | Started the rental models and added the first two stage guides. | Reviewed model fields and relationships. |
+| `e6b80b1` | Completed the models and added the initial migration. | Inspected SQL and confirmed that SQLite had applied the migration. |
+| Stage 3 | Registered the models, fixed booking search and exported the fleet fixture. | Verified search, filters, admin saves, protected relationships and a clean fixture import. |
 
-For each new stage, record what changed, why it was chosen and how to verify it. Keep proposed features marked as planned until the code exists.
+## Before each commit
+
+- Update the numbered guide for the current stage. Start a new guide when the stage changes.
+- Explain the changes, decisions and relevant files. Update diagrams when relationships or workflows change.
+- Record checks that passed, any remaining work and how AI helped.
+- Check the staged changes with `git diff --cached --stat`. Include the guide with the code it describes.
 
 ## AI assistance
 
-Codex explained the setup commands, reviewed the local environment and ran checks. It edited the environment settings, created the local `.env` and the shared `.env.example`, proposed the database design and a sample `Marina` model, and drafted these notes. Update this record as work continues.
+- **Stage 1.** Codex explained setup commands, checked dependencies, edited environment settings and created the local configuration and shared template.
+- **Stage 2.** Codex proposed the schema, gave example code for all three models, reviewed the implementation and checked the migration and SQL.
+- **Stage 3.** Codex provided a Marina admin example, suggested settings for yachts and bookings, reproduced a search error and tested the correction using temporary records. It researched the fleet, drafted descriptions, exported the sample fixture and tested admin writes and protected deletions in memory.
+- Codex drafted and updated these development notes.
