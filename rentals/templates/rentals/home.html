@@ -31,10 +31,10 @@
 
     </section>
 
-    <section class="availability container" aria-label="Yacht availability">
+    <section id="availability" class="availability container" aria-label="Yacht availability">
         <form class="availability-form"
             method="get"
-            action="{% url 'rentals:home' %}">
+            action="{% url 'rentals:home' %}#fleet">
 
             <!-- Departure marina -->
             <div class="search-field">
@@ -44,7 +44,7 @@
                     <option value="">All marinas</option>
 
                     {% for marina in marinas %}
-                        <option value="{{ marina.id }}">
+                        <option value="{{ marina.id }}" {% if request.GET.marina == marina.id|stringformat:"s" %}selected{% endif %}>
                             {{ marina.name }}
                         </option>
                     {% endfor %}
@@ -55,20 +55,22 @@
             <!-- Check-in -->
             <div class="search-field">
                 <label for="start_date">Check-in</label>
-                <input type="date" name="start_date" id="start_date">
+                <input type="date" name="start_date" id="start_date"
+                       value="{{ request.GET.start_date }}">
             </div>
 
             <!-- Check-out -->
             <div class="search-field">
                 <label for="end_date">Check-out</label>
-                <input type="date" name="end_date" id="end_date">
+                <input type="date" name="end_date" id="end_date"
+                       value="{{ request.GET.end_date }}">
             </div>
 
             <!-- Guests -->
             <div class="search-field">
                 <label for="guests">Guests</label>
                 <input type="number" name="guests" id="guests"
-                    min="1" value="2" required>
+                    min="1" value="{{ request.GET.guests|default:'2' }}" required>
             </div>
 
             <!-- Submit -->
@@ -77,6 +79,26 @@
             </button>
 
         </form>
+    </section>
+
+    <section class="fleet container" id="fleet">
+        <p class="section-eyebrow">Navora</p>
+        <h2 class="section-title">Our fleet</h2>
+        {% if request.GET %}
+            <p class="search-note">Showing featured yachts. Date and guest filters are still in development.</p>
+        {% endif %}
+        <div class="fleet-grid">
+            {% for yacht in fleet %}
+                <article class="fleet-entry">
+                    <p>{{ yacht.manufacturer }} {{ yacht.model }} · {{ yacht.capacity }} guests</p>
+                    <h3>{{ yacht.name }}</h3>
+                    <p>{{ yacht.marina.name }}</p>
+                    <strong>€{{ yacht.daily_price }} / day</strong>
+                </article>
+            {% empty %}
+                <p>No yachts are currently listed.</p>
+            {% endfor %}
+        </div>
     </section>
 
     <!-- Destinations -->
@@ -102,7 +124,7 @@
                             {{ forloop.counter|stringformat:"02d" }}
                         </span>
 
-                        <h3>{{ marina.name }}</h3>
+                        <span class="destination-name">{{ marina.name }}</span>
 
                         <span class="destination-city">
                             {{ marina.city }}

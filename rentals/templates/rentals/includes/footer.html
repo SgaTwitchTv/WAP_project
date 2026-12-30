@@ -1,37 +1,21 @@
-{% load static %}
-
+{% url 'rentals:home' as home_url %}
 <footer class="site-footer">
 
     <div class="container">
 
         <div class="footer-main">
 
-            <a href="{% url 'rentals:home' %}" class="navbar-brand">
-
-                <img
-                    src="{% static 'rentals/images/branding/navora-mark.svg' %}"
-                    alt=""
-                    class="navbar-logo"
-                >
-
-                <div class="navbar-wordmark">
-                    <span class="brand-name">Navora</span>
-                    <span class="brand-subtitle">
-                        Luxury Yacht Charter
-                    </span>
-                </div>
-
-            </a>
+            {% include "rentals/includes/brand.html" %}
 
             <nav class="footer-links" aria-label="Footer navigation">
 
                 <a href="{% url 'rentals:home' %}">Home</a>
 
-                <a href="{% url 'rentals:home' %}#destinations">
+                <a href="{% if request.path != home_url %}{{ home_url }}{% endif %}#destinations">
                     Destinations
                 </a>
 
-                <a href="{% url 'rentals:home' %}#about">
+                <a href="{% if request.path != home_url %}{{ home_url }}{% endif %}#about">
                     About us
                 </a>
 

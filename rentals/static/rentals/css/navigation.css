@@ -81,9 +81,9 @@
     color: var(--color-gold);
 }
 
-/* Sign-in button */
+/* Trip planning link */
 
-.navbar-login {
+.navbar-action {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -99,7 +99,53 @@
         color var(--transition-normal);
 }
 
-.navbar-login:hover {
+.navbar-action:hover {
     background-color: var(--color-ivory);
     color: var(--color-background);
+}
+.menu-toggle {
+    background: transparent;
+    border: 1px solid var(--color-gold);
+    color: inherit;
+    padding: 0.6rem 1rem;
+}
+
+@media (max-width: 62rem) {
+    .navbar {
+        flex-wrap: wrap;
+        min-height: 5rem;
+    }
+
+    .navbar-logo { width: 2.75rem; }
+    .navbar-brand { gap: 0.5rem; }
+    .brand-name { font-size: 1.4rem; }
+    .brand-subtitle { font-size: 0.42rem; }
+    .navbar-action { display: none; }
+
+    .navbar-links {
+        width: 100%;
+        gap: 1rem;
+        flex-wrap: wrap;
+        padding-block: 0.75rem;
+    }
+
+    .menu-toggle:not([hidden]) + .navbar-links {
+        display: none;
+    }
+
+    .menu-toggle[aria-expanded="true"] + .navbar-links {
+        display: grid;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        padding: 1rem var(--page-padding);
+        gap: 0;
+        background: var(--color-background);
+        box-shadow: 0 1rem 2rem #0005;
+    }
+
+    .navbar-links a {
+        display: block;
+        padding-block: 0.7rem;
+    }
 }

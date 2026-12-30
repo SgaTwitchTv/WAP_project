@@ -108,7 +108,7 @@ h2 em {
     padding-inline: var(--page-padding);
 }
 
-/* Accessability */
+/* Accessibility */
 
 :focus-visible {
     outline: 2px solid var(--color-gold);
@@ -150,72 +150,6 @@ h2 em {
 
 .section-title em {
     display: block;
-}
-
-/* Destinations */
-
-.destinations {
-    padding-block: clamp(5rem, 10vw, 10rem);
-}
-
-.destination {
-    border-bottom: 1px solid rgba(245, 243, 238, 0.2);
-}
-
-.destination:first-child {
-    border-top: 1px solid rgba(245, 243, 238, 0.2);
-}
-
-.destination-summary {
-    display: grid;
-    grid-template-columns: 4rem 1fr auto 2rem;
-    align-items: center;
-    gap: 2rem;
-
-    padding-block: 2rem;
-
-    cursor: pointer;
-    list-style: none;
-}
-
-.destination-summary::-webkit-details-marker {
-    display: none;
-}
-
-.destination-number {
-    font-size: 0.8rem;
-    letter-spacing: 0.15em;
-    color: var(--color-gold);
-}
-
-.destination-city {
-    color: var(--color-muted);
-}
-
-.destination-icon {
-    font-size: 2rem;
-    font-weight: 300;
-    color: var(--color-gold);
-
-    transition: transform var(--transition-normal);
-}
-
-.destination-summary h3 {
-    transition: color var(--transition-normal);
-}
-
-.destination-summary:hover h3,
-.destination[open] h3 {
-    color: var(--color-gold);
-}
-
-.destination[open] .destination-icon {
-    transform: rotate(45deg);
-}
-
-.destination-details {
-    padding-left: 6rem;
-    padding-bottom: 2rem;
 }
 
 /* Footer */
@@ -260,4 +194,16 @@ h2 em {
 
     font-size: 0.85rem;
     color: var(--color-muted);
+}
+@media (max-width: 46rem) {
+    .site-footer { padding-block: 3rem 2rem; }
+    .footer-links { gap: 1.25rem; }
+    .footer-bottom { gap: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
 }

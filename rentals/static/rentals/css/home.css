@@ -250,3 +250,179 @@
 .about-link:hover {
     color: var(--color-gold);
 }
+/* Destinations */
+
+.destinations {
+    padding-bottom: clamp(5rem, 10vw, 10rem);
+}
+
+.destination {
+    border-bottom: 1px solid rgba(245, 243, 238, 0.2);
+}
+
+.destination:first-child {
+    border-top: 1px solid rgba(245, 243, 238, 0.2);
+}
+
+.destination-summary {
+    display: grid;
+    grid-template-columns: 4rem 1fr auto 2rem;
+    align-items: center;
+    gap: 2rem;
+
+    padding-block: 2rem;
+
+    cursor: pointer;
+    list-style: none;
+}
+
+.destination-summary::-webkit-details-marker {
+    display: none;
+}
+
+.destination-number {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: var(--color-gold);
+}
+
+.destination-city {
+    color: var(--color-muted);
+}
+
+.destination-icon {
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--color-gold);
+
+    transition: transform var(--transition-normal);
+}
+
+.destination-summary .destination-name {
+    transition: color var(--transition-normal);
+}
+
+.destination-summary:hover .destination-name,
+.destination[open] .destination-name {
+    color: var(--color-gold);
+}
+
+.destination[open] .destination-icon {
+    transform: rotate(45deg);
+}
+
+.destination-details {
+    padding-left: 6rem;
+    padding-bottom: 2rem;
+}
+
+
+.destination-name {
+    font: 500 clamp(1.5rem, 3vw, 2.5rem)/1.1 var(--font-heading);
+}
+
+.destination-icon {
+    display: grid;
+    place-items: center;
+    line-height: 1;
+}
+
+/* Fleet preview */
+.fleet {
+    padding-block: clamp(5rem, 9vw, 9rem);
+}
+
+.fleet-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.fleet-entry {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border-top: 1px solid var(--color-gold);
+    padding-block: 1.5rem;
+    gap: 0.75rem;
+    overflow-wrap: anywhere;
+}
+
+.fleet-entry p { font-size: 0.9rem; }
+.fleet-entry strong {
+    margin-top: auto;
+    color: var(--color-gold);
+    font-weight: 500;
+}
+
+.search-note { margin-bottom: 1.5rem; }
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(1rem); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-eyebrow, .hero-title, .hero-button, .destination[open] .destination-details {
+        animation: rise 0.55s ease-out backwards;
+    }
+    .hero-title { animation-delay: 0.08s; }
+    .hero-button { animation-delay: 0.16s; }
+}
+
+@media (max-width: 72rem) {
+    .availability-form, .fleet-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    .search-field {
+        border-right: 0;
+        padding-inline: 0;
+    }
+
+    .search-button {
+        grid-column: 1 / -1;
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 48rem) {
+    .hero {
+        min-height: 78svh;
+        background-position: 70% center;
+        background-color: rgba(7, 18, 29, 0.36);
+        background-blend-mode: normal, normal, multiply;
+        padding-block: 10rem 6rem;
+    }
+
+    .hero-title { text-shadow: 0 2px 12px #07121d; font-size: clamp(2.6rem, 12vw, 4.5rem); }
+    .hero-eyebrow { font-size: 0.66rem; gap: 0.65rem; letter-spacing: 0.18em; }
+    .about-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .about-content p { font-size: 1rem; }
+
+    .destination-summary {
+        grid-template-columns: 1.75rem minmax(0, 1fr) 1.5rem;
+        gap: 0.4rem 0.75rem;
+        padding-block: 1.5rem;
+    }
+
+    .destination-name { overflow-wrap: anywhere; }
+    .destination-city { grid-area: 2 / 2; font-size: 0.9rem; }
+    .destination-icon { grid-area: 1 / 3 / 3; }
+    .destination-details { padding-left: 2.5rem; }
+}
+
+@media (max-width: 30rem) {
+    .availability-form, .fleet-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .search-field {
+        border-bottom: 1px solid rgba(245, 243, 238, 0.2);
+        padding-bottom: 0.6rem;
+    }
+
+    .search-field input, .search-field select { min-height: 2rem; }
+}
