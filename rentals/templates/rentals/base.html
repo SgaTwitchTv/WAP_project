@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+
+{% comment %}
+    Those {% %} are Django Template Language instructions.
+    Here we load the library responsible for resolving static file URLs.
+{% endcomment %}
+
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Navora | Luxury Yacht Charter{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'rentals/css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'rentals/css/navigation.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    {% include "rentals/includes/navbar.html" %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include "rentals/includes/footer.html" %}
+
+    <script src="{% static 'rentals/js/main.js' %}" defer></script>
+
+</body>
+</html>
