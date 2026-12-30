@@ -1,0 +1,109 @@
+/* Hero section */
+
+.hero {
+    position: relative;
+    min-height: 90vh;
+    min-height: 90svh;
+
+    display: flex;
+    align-items: center;
+
+    padding-block: 9rem 7rem;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(7, 18, 29, 0.85) 0%,
+            rgba(7, 18, 29, 0.45) 40%,
+            rgba(7, 18, 29, 0.05) 75%
+        ),
+        linear-gradient(
+            0deg,
+            var(--color-background) 0%,
+            transparent 25%
+        ),
+        url("../images/yachts/adriatic-hero.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Hero content */
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+
+    margin-bottom: 1.75rem;
+
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-ivory);
+}
+
+.hero-eyebrow::before {
+    content: "";
+    width: 1.5rem;
+    height: 1px;
+    background-color: var(--color-gold);
+}
+
+/* Hero typography */
+
+.hero-title {
+    font-size: clamp(3rem, 7.5vw, 8rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    font-weight: 500;
+}
+
+.hero-title em {
+    display: block;
+    font-weight: 400;
+    color: var(--color-gold);
+}
+
+/* Hero call to action */
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+
+    margin-top: 3rem;
+    padding: 1rem 2rem;
+
+    background-color: var(--color-ivory);
+    color: var(--color-background);
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    transition:
+        background-color var(--transition-normal),
+        transform var(--transition-normal);
+}
+
+.hero-button:hover {
+    background-color: var(--color-gold);
+    transform: translateY(-3px);
+}
+
+.hero-button span {
+    transition: transform var(--transition-fast);
+}
+
+.hero-button:hover span {
+    transform: translate(3px, -3px);
+}

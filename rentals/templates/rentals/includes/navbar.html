@@ -1,5 +1,32 @@
+{% load static %}
+
 <header class="site-header">
-    <nav aria-label="Main navigation">
-        <a href="{% url 'rentals:home' %}">NAVORA</a>
+    <nav class="navbar container" aria-label="Main navigation">
+
+        <a href="{% url 'rentals:home' %}" class="navbar-brand">
+
+            <img
+                src="{% static 'rentals/images/branding/navora-mark.svg' %}"
+                alt=""
+                class="navbar-logo"
+            >
+
+            <div class="navbar-wordmark">
+                <span class="brand-name">Navora</span>
+                <span class="brand-subtitle">Luxury Yacht Charter</span>
+            </div>
+
+        </a>
+
+        <ul class="navbar-links">
+            <li><a href="#fleet">Our fleet</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#about">About us</a></li>
+        </ul>
+
+        <a href="#" class="navbar-login">
+            Sign in <span aria-hidden="true">↗</span>
+        </a>
+
     </nav>
 </header>

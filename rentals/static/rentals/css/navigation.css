@@ -1,0 +1,105 @@
+/* Navigation layout */
+
+.site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 6rem;
+    position: relative;
+}
+
+.navbar::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: var(--page-padding);
+    right: var(--page-padding);
+    height: 1px;
+    background-color: rgba(245, 243, 238, 0.35);
+}
+
+/* Brand identity */
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+}
+
+.navbar-logo {
+    width: 4rem;
+}
+
+.navbar-wordmark {
+    display: flex;
+    flex-direction: column;
+    text-transform: uppercase;
+}
+
+.brand-name {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    line-height: 1;
+}
+
+.brand-subtitle {
+    font-size: 0.5rem;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    color: var(--color-gold);
+    margin-top: 0.35rem;
+}
+
+/* Navigation links */
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.navbar-links a {
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color var(--transition-fast);
+}
+
+.navbar-links a:hover {
+    color: var(--color-gold);
+}
+
+/* Sign-in button */
+
+.navbar-login {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.4rem;
+
+    border: 1px solid var(--color-ivory);
+
+    font-size: 0.95rem;
+    font-weight: 500;
+
+    transition:
+        background-color var(--transition-normal),
+        color var(--transition-normal);
+}
+
+.navbar-login:hover {
+    background-color: var(--color-ivory);
+    color: var(--color-background);
+}
