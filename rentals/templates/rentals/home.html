@@ -31,4 +31,144 @@
 
     </section>
 
+    <section class="availability container" aria-label="Yacht availability">
+        <form class="availability-form"
+            method="get"
+            action="{% url 'rentals:home' %}">
+
+            <!-- Departure marina -->
+            <div class="search-field">
+                <label for="marina">Departure</label>
+
+                <select name="marina" id="marina">
+                    <option value="">All marinas</option>
+
+                    {% for marina in marinas %}
+                        <option value="{{ marina.id }}">
+                            {{ marina.name }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <!-- Check-in -->
+            <div class="search-field">
+                <label for="start_date">Check-in</label>
+                <input type="date" name="start_date" id="start_date">
+            </div>
+
+            <!-- Check-out -->
+            <div class="search-field">
+                <label for="end_date">Check-out</label>
+                <input type="date" name="end_date" id="end_date">
+            </div>
+
+            <!-- Guests -->
+            <div class="search-field">
+                <label for="guests">Guests</label>
+                <input type="number" name="guests" id="guests"
+                    min="1" value="2" required>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="search-button">
+                Search <span aria-hidden="true">↗</span>
+            </button>
+
+        </form>
+    </section>
+
+    <!-- Destinations -->
+
+    <section class="destinations container" id="destinations">
+
+        <p class="section-eyebrow">Destinations</p>
+
+        <h2 class="section-title">
+            Where will you
+            <em>set sail?</em>
+        </h2>
+
+        <div class="destination-list">
+
+            {% for marina in marinas %}
+
+                <details class="destination">
+
+                    <summary class="destination-summary">
+
+                        <span class="destination-number">
+                            {{ forloop.counter|stringformat:"02d" }}
+                        </span>
+
+                        <h3>{{ marina.name }}</h3>
+
+                        <span class="destination-city">
+                            {{ marina.city }}
+                        </span>
+
+                        <span class="destination-icon"
+                            aria-hidden="true">+</span>
+
+                    </summary>
+
+                    <div class="destination-details">
+                        <p>{{ marina.address }}</p>
+                        <p>{{ marina.city }}, {{ marina.country }}</p>
+                    </div>
+
+                </details>
+
+            {% empty %}
+
+                <p>No destinations are currently available.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- About Navora -->
+
+    <section class="about" id="about">
+
+        <div class="container about-layout">
+
+            <div>
+                <p class="section-eyebrow">About Navora</p>
+
+                <h2 class="section-title">
+                    A different way
+                    <em>to see Croatia.</em>
+                </h2>
+            </div>
+
+            <div class="about-content">
+
+                <p>
+                    Based along the Croatian coast, Navora offers
+                    private yacht charters for those who prefer
+                    to explore the Adriatic at their own pace.
+                </p>
+
+                <p>
+                    From the sheltered waters of Kornati to the
+                    historic coastline of Dubrovnik, our fleet
+                    connects you with secluded bays, island towns
+                    and open water.
+                </p>
+
+                <a href="#destinations" class="about-link">
+                    Discover our marinas
+                    <span aria-hidden="true">↗</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
 {% endblock %}

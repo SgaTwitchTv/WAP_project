@@ -120,3 +120,144 @@ h2 em {
         scroll-behavior: auto;
     }
 }
+
+/* Shared section typography */
+
+.section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    margin-bottom: 1.5rem;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+}
+
+.section-eyebrow::before {
+    content: "";
+    width: 2rem;
+    height: 1px;
+    background-color: var(--color-gold);
+}
+
+.section-title {
+    margin-bottom: 3rem;
+}
+
+.section-title em {
+    display: block;
+}
+
+/* Destinations */
+
+.destinations {
+    padding-block: clamp(5rem, 10vw, 10rem);
+}
+
+.destination {
+    border-bottom: 1px solid rgba(245, 243, 238, 0.2);
+}
+
+.destination:first-child {
+    border-top: 1px solid rgba(245, 243, 238, 0.2);
+}
+
+.destination-summary {
+    display: grid;
+    grid-template-columns: 4rem 1fr auto 2rem;
+    align-items: center;
+    gap: 2rem;
+
+    padding-block: 2rem;
+
+    cursor: pointer;
+    list-style: none;
+}
+
+.destination-summary::-webkit-details-marker {
+    display: none;
+}
+
+.destination-number {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: var(--color-gold);
+}
+
+.destination-city {
+    color: var(--color-muted);
+}
+
+.destination-icon {
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--color-gold);
+
+    transition: transform var(--transition-normal);
+}
+
+.destination-summary h3 {
+    transition: color var(--transition-normal);
+}
+
+.destination-summary:hover h3,
+.destination[open] h3 {
+    color: var(--color-gold);
+}
+
+.destination[open] .destination-icon {
+    transform: rotate(45deg);
+}
+
+.destination-details {
+    padding-left: 6rem;
+    padding-bottom: 2rem;
+}
+
+/* Footer */
+
+.site-footer {
+    padding-block: 5rem 2rem;
+    background-color: var(--color-background);
+}
+
+.footer-main,
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.footer-main {
+    padding-bottom: 3rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+}
+
+.footer-links a,
+.footer-bottom a {
+    transition: color var(--transition-fast);
+}
+
+.footer-links a:hover,
+.footer-bottom a:hover {
+    color: var(--color-gold);
+}
+
+.footer-bottom {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(245, 243, 238, 0.2);
+
+    font-size: 0.85rem;
+    color: var(--color-muted);
+}
