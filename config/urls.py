@@ -15,8 +15,10 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
+# Include delegates URL resolution to another URL configuration file, and this allows us to keep application-specific routes inside their respective applications.
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', include('rentals.urls')),
 ]
