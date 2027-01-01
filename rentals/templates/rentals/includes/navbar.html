@@ -3,11 +3,14 @@
     <nav class="navbar container" aria-label="Main navigation">
         {% include "rentals/includes/brand.html" %}
 
-        <button type="button" class="menu-toggle" hidden
-                aria-expanded="false" aria-controls="main-links">Menu</button>
+        <button type="button" class="menu-toggle" hidden aria-expanded="false" aria-controls="main-links">Menu</button>
 
         <ul class="navbar-links" id="main-links">
-            <li><a href="{% if request.path != home_url %}{{ home_url }}{% endif %}#fleet">Our fleet</a></li>
+            <li>
+                <a href="{% url 'rentals:yacht_list' %}">
+                    Our fleet
+                </a>
+            </li>
             <li><a href="{% if request.path != home_url %}{{ home_url }}{% endif %}#destinations">Destinations</a></li>
             <li><a href="{% if request.path != home_url %}{{ home_url }}{% endif %}#about">About us</a></li>
         </ul>

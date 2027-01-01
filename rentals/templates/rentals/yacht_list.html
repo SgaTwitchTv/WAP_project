@@ -1,0 +1,114 @@
+{% extends "rentals/base.html" %}
+{% load static %}
+
+{% block title %}Our Fleet | Navora{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'rentals/css/catalogue.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="catalogue container">
+
+    <header class="catalogue-header">
+
+        <div>
+            <p class="section-eyebrow">Yacht collection</p>
+
+            <h1 class="section-title">
+                Our <em>fleet.</em>
+            </h1>
+        </div>
+
+        {% if not form.errors %}
+            <p class="catalogue-count">
+                <span>{{ yachts|length|stringformat:"02d" }}</span>
+                yacht{{ yachts|length|pluralize }} found
+            </p>
+        {% endif %}
+
+    </header>
+
+    <form id="filters" class="fleet-filters" method="get" action="{% url 'rentals:yacht_list' %}">
+        {% for field in form %}
+            <div class="fleet-field">
+                {{ field.label_tag }}
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+        <div class="filter-actions">
+            <button type="submit" class="filter-submit">
+                Apply filters
+                <span aria-hidden="true">↗</span>
+            </button>
+            <a href="{% url 'rentals:yacht_list' %}" class="filter-clear">Clear filters</a>
+        </div>
+    </form>
+
+    <div class="catalogue-grid">
+
+        {% for yacht in yachts %}
+
+            <article class="yacht-card">
+                <div class="yacht-card-image">
+                    {% if yacht.image %}
+                        <img src="{{ yacht.image.url }}" alt="Illustration of {{ yacht.name }}" loading="lazy">
+                    {% else %}
+                        <p class="yacht-card-placeholder">Image coming soon</p>
+                    {% endif %}
+                    {% if yacht.yacht_type %}
+                        <span class="yacht-card-type">{{ yacht.get_yacht_type_display }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="yacht-card-content">
+                    <header>
+                        <h2>{{ yacht.name }}</h2>
+                        <p>{{ yacht.manufacturer }} {{ yacht.model }} · {{ yacht.production_year }}</p>
+                    </header>
+
+                    <ul class="yacht-card-specs" aria-label="Specifications">
+                        <li>{{ yacht.capacity }} guest{{ yacht.capacity|pluralize }}</li>
+                        {% if yacht.cabins != None %}
+                            <li>{{ yacht.cabins }} cabin{{ yacht.cabins|pluralize }}</li>
+                        {% endif %}
+                        {% if yacht.length != None %}
+                            <li>{{ yacht.length }} m</li>
+                        {% endif %}
+                    </ul>
+
+                    <footer class="yacht-card-footer">
+                        <p>{{ yacht.marina.name }}</p>
+                        <p class="yacht-card-price">
+                            <strong>€{{ yacht.daily_price|floatformat:"2g" }}</strong> / day
+                        </p>
+                    </footer>
+                </div>
+            </article>
+
+        {% empty %}
+
+            <div class="catalogue-empty">
+                {% if form.errors %}
+                    <h2>Check your search</h2>
+                    <p>Correct the highlighted filters to see matching yachts.</p>
+                    <a href="#filters">Review filters ↑</a>
+                {% elif form.has_changed %}
+                    <h2>No yachts match these filters.</h2>
+                    <p>Try another marina, different dates or a higher daily budget.</p>
+                    <a href="{% url 'rentals:yacht_list' %}">Show all yachts ↗</a>
+                {% else %}
+                    <h2>No yachts are currently listed.</h2>
+                    <a href="{% url 'rentals:home' %}">Back to home ↗</a>
+                {% endif %}
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

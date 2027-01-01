@@ -78,10 +78,14 @@ Read the first line as “one marina can host zero or more yachts, and each yach
 
 Suppose an active yacht has a confirmed reservation from July 10 to July 15. It can still be available on July 20. A single availability flag cannot answer both queries. The booking logic will need to check the yacht's active status and look for overlapping reservations that block the requested dates.
 
+## Catalogue availability rules (stage 5.6)
+
+- Another customer can collect the yacht on the previous customer's return date.
+- Pending and confirmed bookings block overlapping searches. Cancelled and completed bookings do not.
+- See [catalogue search](05-catalogue.md) for the overlap query. Booking creation will need to recheck availability.
+
 ## Open decisions for booking logic
 
-- Can another customer collect the yacht on the previous customer's return date? This affects overlap checks and how many days are billed.
-- Which booking statuses block other reservations?
 - What should happen to existing bookings if staff retire a yacht?
 
 ## Implementation checklist

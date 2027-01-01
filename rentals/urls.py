@@ -7,4 +7,6 @@ app_name = "rentals"
 
 urlpatterns = [
     path("", views.home, name="home"),
+    path("yachts/", views.yacht_list, name="yacht_list"),
+    # Now our catalogue can be referenced from any Django template using: {% url 'rentals:yacht_list' %}
 ]

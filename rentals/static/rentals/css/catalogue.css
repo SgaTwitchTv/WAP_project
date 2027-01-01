@@ -1,0 +1,331 @@
+/* Catalogue layout */
+
+.catalogue {
+    padding-top: 12rem;
+    padding-bottom: 8rem;
+}
+
+/* Catalogue heading */
+
+.catalogue-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 2rem;
+
+    margin-bottom: 4rem;
+}
+
+.catalogue-header .section-title {
+    margin-bottom: 0;
+    font-size: clamp(4rem, 8vw, 8rem);
+}
+
+.catalogue-header .section-title em {
+    display: inline;
+}
+
+.catalogue-count {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+
+    padding-bottom: 0.5rem;
+
+    font-size: 0.875rem;
+    color: var(--color-muted);
+}
+
+.catalogue-count span {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--color-gold);
+}
+
+.catalogue-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4rem 2rem;
+}
+
+/* Catalogue filters */
+
+.fleet-filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.25rem 2.5rem;
+    margin-bottom: 5rem;
+    padding-block: 2.5rem;
+    border-block: 1px solid rgba(201, 169, 110, 0.3);
+}
+
+.fleet-field {
+    min-width: 0;
+}
+
+.fleet-field:first-child {
+    grid-column: span 2;
+}
+
+.fleet-field label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+}
+
+.fleet-field :is(input, select) {
+    width: 100%;
+    min-width: 0;
+    height: 3rem;
+    padding: 0;
+    border: none;
+    border-bottom: 1px solid rgba(245, 243, 238, 0.3);
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-ivory);
+    color-scheme: dark;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: border-color var(--transition-fast);
+}
+
+.fleet-field select {
+    cursor: pointer;
+}
+
+.fleet-field option {
+    background-color: var(--color-surface);
+    color: var(--color-ivory);
+}
+
+.fleet-field :is(input, select):hover {
+    border-bottom-color: var(--color-ivory);
+}
+
+.fleet-field :is(input, select):focus {
+    border-bottom-color: var(--color-gold);
+}
+
+.fleet-field :is(input, select)[aria-invalid="true"] {
+    border-bottom-color: #ffb8a8;
+}
+
+.fleet-field .errorlist {
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    color: #ffb8a8;
+}
+
+/* Filter actions */
+
+.filter-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 0.5rem;
+}
+
+.filter-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1rem 2rem;
+    border: none;
+    background-color: var(--color-gold);
+    color: var(--color-background);
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: background-color var(--transition-fast);
+}
+
+.filter-submit:hover {
+    background-color: var(--color-ivory);
+}
+
+.filter-submit span {
+    display: inline-block;
+    font-size: 1.2rem;
+    transition: transform var(--transition-fast);
+}
+
+.filter-submit:hover span {
+    transform: translate(3px, -3px);
+}
+
+.filter-clear {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-muted);
+    border-bottom: 1px solid transparent;
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.filter-clear:hover {
+    color: var(--color-gold);
+    border-bottom-color: var(--color-gold);
+}
+
+@media (max-width: 70rem) {
+    .fleet-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fleet-field:first-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 36rem) {
+    .catalogue { padding-block: 8rem 4rem; }
+    .catalogue-header { gap: 1rem; margin-bottom: 1.5rem; }
+    .catalogue-header .section-title { font-size: clamp(3rem, 14vw, 4rem); }
+    .catalogue-header .section-eyebrow { margin-bottom: 0.75rem; }
+    .catalogue-count span { font-size: 1.75rem; }
+    .fleet-filters { gap: 1.25rem 1rem; padding-block: 1.5rem; margin-bottom: 2rem; }
+    .fleet-field label { letter-spacing: 0.12em; }
+    .filter-actions { gap: 1.25rem; }
+    .filter-submit { padding: 0.8rem 1.25rem; gap: 0.75rem; }
+}
+
+@media (max-width: 23rem) {
+    .fleet-filters { grid-template-columns: 1fr; }
+}
+
+/* Yacht cards */
+
+.yacht-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.yacht-card-image {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3 / 2;
+    background: var(--color-surface);
+}
+
+.yacht-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.yacht-card-placeholder {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    font: italic 1.75rem var(--font-heading);
+}
+
+.yacht-card-type {
+    position: absolute;
+    inset: 1rem auto auto 1rem;
+    padding: 0.55rem 0.9rem;
+    background: rgba(7, 18, 29, 0.9);
+    color: var(--color-ivory);
+    text-transform: uppercase;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .yacht-card-image img {
+        transition: transform 0.8s ease;
+    }
+
+    .yacht-card:hover img {
+        transform: scale(1.045);
+    }
+}
+
+.yacht-card-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-top: 1.5rem;
+    font-size: 0.925rem;
+}
+
+.yacht-card h2 {
+    font-size: clamp(2.4rem, 4vw, 3.75rem);
+    letter-spacing: -0.025em;
+    margin-bottom: 0.4rem;
+}
+
+.yacht-card-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.yacht-card-specs li + li::before {
+    content: "";
+    display: inline-block;
+    width: 0.22rem;
+    height: 0.22rem;
+    margin-right: 1rem;
+    vertical-align: middle;
+    border-radius: 50%;
+    background: var(--color-gold);
+}
+
+.yacht-card-footer {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(201, 169, 110, 0.35);
+}
+
+.yacht-card-price strong {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-gold);
+}
+
+.catalogue-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding-block: 2rem;
+}
+
+.catalogue-empty h2 {
+    margin-bottom: 1rem;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+.catalogue-empty a {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: var(--color-gold);
+    text-decoration: underline;
+    text-underline-offset: 0.4rem;
+}
+
+@media (max-width: 48rem) {
+    .catalogue-grid {
+        grid-template-columns: 1fr;
+        row-gap: 3rem;
+    }
+
+    .yacht-card-content { gap: 1rem; padding-top: 1rem; }
+    .yacht-card-specs { column-gap: 0.6rem; }
+    .yacht-card-specs li + li::before { margin-right: 0.6rem; }
+}

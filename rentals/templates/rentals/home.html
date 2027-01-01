@@ -22,7 +22,7 @@
                 <em>On your terms.</em>
             </h1>
 
-            <a href="#fleet" class="hero-button">
+            <a href="{% url 'rentals:yacht_list' %}" class="hero-button">
                 Explore the fleet
                 <span aria-hidden="true">↗</span>
             </a>
@@ -32,9 +32,7 @@
     </section>
 
     <section id="availability" class="availability container" aria-label="Yacht availability">
-        <form class="availability-form"
-            method="get"
-            action="{% url 'rentals:home' %}#fleet">
+        <form class="availability-form" method="get" action="{% url 'rentals:yacht_list' %}">
 
             <!-- Departure marina -->
             <div class="search-field">
@@ -84,9 +82,7 @@
     <section class="fleet container" id="fleet">
         <p class="section-eyebrow">Navora</p>
         <h2 class="section-title">Our fleet</h2>
-        {% if request.GET %}
-            <p class="search-note">Showing featured yachts. Date and guest filters are still in development.</p>
-        {% endif %}
+
         <div class="fleet-grid">
             {% for yacht in fleet %}
                 <article class="fleet-entry">
