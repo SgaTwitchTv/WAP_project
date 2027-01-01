@@ -36,10 +36,15 @@
     "name": "Shadow of the wind",
     "manufacturer": "Hanse",
     "model": "460",
+    "yacht_type": "sailing",
     "production_year": 2024,
     "capacity": 10,
+    "length": "14.60",
+    "cabins": 4,
+    "bathrooms": 4,
     "daily_price": "848.57",
     "description": "A modern sailing yacht featuring four cabins, four bathrooms and accommodation for up to ten guests. Its spacious layout makes it suitable for family holidays and group sailing adventures along the Dalmatian coast.",
+    "image": "yachts/shadow-of-the-wind.png",
     "is_active": true,
     "marina": 1
   }
@@ -51,10 +56,15 @@
     "name": "Grace II",
     "manufacturer": "Sealine",
     "model": "F430",
+    "yacht_type": "motor",
     "production_year": 2023,
     "capacity": 6,
+    "length": "13.55",
+    "cabins": 3,
+    "bathrooms": 2,
     "daily_price": "1788.57",
     "description": "A premium motor yacht offering three cabins and two bathrooms. Designed for comfortable coastal cruising, Grace II is an excellent choice for guests seeking a luxurious island-hopping experience.",
+    "image": "yachts/grace-ii.png",
     "is_active": true,
     "marina": 1
   }
@@ -66,10 +76,15 @@
     "name": "Natali",
     "manufacturer": "Hanse",
     "model": "415",
+    "yacht_type": "sailing",
     "production_year": 2016,
     "capacity": 8,
+    "length": "12.40",
+    "cabins": 3,
+    "bathrooms": 2,
     "daily_price": "440.00",
     "description": "A versatile sailing yacht with three cabins and two bathrooms, accommodating up to eight guests. Based in Biograd na Moru, Natali provides a convenient starting point for exploring the Kornati archipelago.",
+    "image": "yachts/natali.png",
     "is_active": true,
     "marina": 2
   }
@@ -81,10 +96,15 @@
     "name": "Marion",
     "manufacturer": "Hanse",
     "model": "455",
+    "yacht_type": "sailing",
     "production_year": 2018,
     "capacity": 10,
+    "length": "13.95",
+    "cabins": 4,
+    "bathrooms": 2,
     "daily_price": "625.71",
     "description": "A spacious four-cabin sailing yacht with two bathrooms and accommodation for ten guests. Departing from Dubrovnik, Marion is well suited to extended sailing holidays around the southern Adriatic islands.",
+    "image": "yachts/marion.png",
     "is_active": true,
     "marina": 3
   }

@@ -499,3 +499,6 @@ db.sqlite3-journal
 
 # Local development
 .vscode/
+
+# Django uploaded media files
+/media/

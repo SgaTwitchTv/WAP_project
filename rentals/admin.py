@@ -14,11 +14,23 @@ class MarinaAdmin(admin.ModelAdmin):
 
 @admin.register(Yacht)
 class YachtAdmin(admin.ModelAdmin):
-    list_display = ("id", "name", "manufacturer", "model", "production_year", "capacity", "daily_price", "description", "is_active", "marina")
+    list_display = ("id", "name", "manufacturer", "model", "yacht_type", "production_year", "capacity", "length", "daily_price", "is_active", "marina",)
+
     search_fields = ("name", "manufacturer", "model")
-    list_filter = ("manufacturer", "marina", "is_active")
+
+    list_filter = ("yacht_type", "manufacturer", "marina", "is_active",)
+
     ordering = ("name",)
     list_display_links = ("id", "name")
+    fieldsets = (
+        ("Identification", {"fields": ("name", "manufacturer", "model", "yacht_type", "production_year",)}),
+
+        ("Technical specifications", {"fields": ("length", "capacity", "cabins", "bathrooms",)}),
+
+        ("Pricing and location", {"fields": ("daily_price", "marina", "is_active",)}),
+
+        ("Presentation", {"fields": ("description", "image",)}),
+    )
 
 @admin.register(Booking)
 class BookingAdmin(admin.ModelAdmin):

@@ -15,16 +15,30 @@ class Marina(models.Model):
         return f"{self.name} ({self.city})"
 
 class Yacht(models.Model):
+    class YachtType(models.TextChoices):
+        SAILING = "sailing", "Sailing yacht"
+        MOTOR = "motor", "Motor yacht"
+        CATAMARAN = "catamaran", "Catamaran"
+
     name = models.CharField(max_length=100)
-    manufacturer = models.CharField(max_length=100)
+    manufacturer = models.CharField(max_length=100) # We use choices because without predefined choices, an administrator could enter inconsistent values like "Sailing yacht" and "Sailing Yacht"
     model = models.CharField(max_length=100)
+
+    yacht_type = models.CharField(max_length=20, choices=YachtType.choices, blank=True,)
 
     production_year = models.PositiveIntegerField(validators=[MinValueValidator(1800)])
     capacity = models.PositiveIntegerField(validators=[MinValueValidator(1)])
 
+    length = models.DecimalField(max_digits=5, decimal_places=2, validators=[MinValueValidator(Decimal("0.01"))], null=True, blank=True, help_text="Overall yacht length in metres.",)
+
+    cabins = models.PositiveSmallIntegerField(null=True, blank=True,)
+
+    bathrooms = models.PositiveSmallIntegerField(null=True, blank=True,)
+
     daily_price = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(Decimal("0.01"))])
 
     description = models.TextField()
+    image = models.ImageField(upload_to="yachts/", blank=True,)
 
     is_active = models.BooleanField(default=True)
 

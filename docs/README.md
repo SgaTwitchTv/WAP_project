@@ -8,6 +8,7 @@
 | 2. Models and migrations | Complete | [Database diagram and field definitions](02-database.md) |
 | 3. Administration panel | Complete | [Admin configuration and test checklist](03-admin.md) |
 | 4. Homepage | Complete | [Templates, styles and assets](04-templates.md) |
+| 5. Catalogue | In progress | [Yacht specifications and media](05-catalogue.md) |
 
 ## Progress log
 
@@ -20,7 +21,8 @@
 | `debdbe5` | Registered the models, fixed booking search and exported the fleet fixture. | Verified search, filters, admin saves, protected relationships and a clean fixture import. |
 | `96089d7`, `0755b2f`, `d494039` | Created the frontend structure, templates and global CSS. | Checked the rendered homepage and reviewed the saved styles. |
 | `c0ab993`, `879ebcd` | Added the hero, search interface, marina list, About section and footer. | Checked the live desktop page and submitted a sample GET request. |
-| Stage 4 completion | Added responsive layouts, menu controls, motion, a shared brand include and a fleet preview. | Browser checks and three Django tests passed. |
+| `0252791` | Added responsive layouts, menu controls, motion, a shared brand include and a fleet preview. | Browser checks and three Django tests passed. |
+| Stage 5.1 | Extended Yacht and added Pillow. | Migration 0002 applied. Four yachts and one booking remain. Three homepage tests passed. |
 
 ## Before each commit
 
@@ -35,4 +37,5 @@
 - **Stage 2.** Codex proposed the schema, gave example code for all three models, reviewed the implementation and checked the migration and SQL.
 - **Stage 3.** Codex provided a Marina admin example, suggested settings for yachts and bookings, reproduced a search error and tested the correction using temporary records. It researched the fleet, drafted descriptions, exported the sample fixture and tested admin writes and protected deletions in memory.
 - **Stage 4.** Codex suggested routing, template and CSS examples, created empty files, implemented the initial header and footer, and helped debug template comments. It generated design concepts and the hero image and drew the SVG mark. Codex also supplied examples for the search, destinations and About sections. It implemented the responsive styles, navigation script, motion, shared branding, GET value retention, fleet preview and homepage tests, and checked the layout in a browser.
+- **Stage 5.** Codex suggested model fields and media configuration, reviewed the model changes, tested the migration in memory and verified the applied migration.
 - Codex drafted and updated these development notes.
